@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfriMotion AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090914;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px;
+  border-bottom: 1px solid #29293b;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #a78bfa;
+}
+
+.hero p {
+  color: #b8b8c9;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.card {
+  background: #171728;
+  border: 1px solid #303047;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  margin-bottom: 15px;
+}
+
+textarea {
+  width: 100%;
+  height: 125px;
+  padding: 15px;
+  background: #0c0c19;
+  color: white;
+  border: 1px solid #41415a;
+  border-radius: 10px;
+  resize: vertical;
+  font-size: 15px;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  background: #0c0c19;
+  color: white;
+  border: 1px solid #41415a;
+  border-radius: 9px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 17px;
+  border: none;
+  border-radius: 10px;
+  background: #9675f5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+.note {
+  color: #aaaac0;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #88889c;
+  border-top: 1px solid #29293b;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AfriMotion AI</div>
+  <nav>
+    <a href="#image">Images</a>
+    <a href="#video">Videos</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Create Without <span>Limits.</span></h1>
+  <p>Your creative studio for AI-powered images<br>and videos.</p>
+</section>
+
+<main class="container">
+
+  <section class="card" id="image">
+    <h2>🎨 AI Image Generator</h2>
+
+    <textarea id="prompt"
+      placeholder="Describe the image you want to create..."></textarea>
+
+    <select id="style">
+      <option value="Realistic">Realistic</option>
+      <option value="Anime">Anime</option>
+      <option value="3D">3D Art</option>
+      <option value="Cartoon">Cartoon</option>
+      <option value="Fantasy">Fantasy</option>
+    </select>
+
+    <button onclick="generateImage()">
+      Generate Image
+    </button>
+
+    <p class="note" id="imageStatus">
+      AI image generation will be connected in the next development stage.
+    </p>
+  </section>
+
+  <section class="card" id="video">
+    <h2>🎬 AI Video Generator</h2>
+
+    <textarea
+      placeholder="Describe the video you want to create..."
+      disabled></textarea>
+
+    <button disabled style="opacity:0.5">
+      Coming Soon
+    </button>
+
+    <p class="note">
+      AI video generation is not available yet.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 AfriMotion AI. All rights reserved.
+</footer>
+
+<script>
+function generateImage() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const style = document.getElementById("style").value;
+  const status = document.getElementById("imageStatus");
+
+  if (!prompt) {
+    status.textContent = "Please describe the image first.";
+    return;
+  }
+
+  status.textContent =
+    "Image generation is not connected yet. This feature will be activated after the AI service is configured.";
+}
+</script>
+
+</body>
+</html>
